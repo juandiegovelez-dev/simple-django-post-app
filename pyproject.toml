@@ -1,0 +1,44 @@
+[project]
+name = "aws-beanstalk-activity"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.14"
+dependencies = []
+
+[dependency-groups]
+dev = [
+    "pre-commit>=4.7.0",
+    "ruff>=0.17.6",
+]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 88
+extend-exclude = ["migrations", "build", "dist"]
+
+[tool.ruff.lint]
+select = [
+    "E",      # pycodestyle (estilo)
+    "W",      # pycodestyle warnings
+    "F",      # Pyflakes (imports sin usar, nombres indefinidos)
+    "I",      # isort (orden de imports)
+    "UP",     # pyupgrade (sintaxis moderna)
+    "B",      # flake8-bugbear (patrones bug-prone)
+    "SIM",    # flake8-simplify (código simplificable)
+    "RUF",    # reglas propias de Ruff
+]
+ignore = [
+    "E501",   # línea larga → lo maneja el formatter
+]
+
+[tool.ruff.lint.per-file-ignores]
+"__init__.py" = ["F401"]        # imports re-exportados
+"tests/**" = ["S101", "S106"]   # assert en tests, hardcoded strings
+
+[tool.ruff.lint.isort]
+known-first-party = ["myproject"]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
