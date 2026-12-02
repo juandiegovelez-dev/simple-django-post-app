@@ -16,12 +16,21 @@ Including another URLconf
 """
 
 from django.contrib import admin
+from django.contrib.auth import views as auth_views
 from django.urls import include, path
 
-from blog.views import index
+from blog.forms import StyledAuthenticationForm
+from blog.views import index, register
 
 urlpatterns = [
     path("admin/", admin.site.urls),
     path("", index, name="index"),
     path("posts/", include("blog.urls")),
+    path("accounts/register/", register, name="register"),
+    path(
+        "accounts/login/",
+        auth_views.LoginView.as_view(form_class=StyledAuthenticationForm),
+        name="login",
+    ),
+    path("accounts/", include("django.contrib.auth.urls")),
 ]

@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+
+{% block title %}Sesión cerrada — TODO Blog{% endblock %}
+
+{% block content %}
+  <section class="mx-auto max-w-sm px-4 py-16 text-center">
+    <div class="rounded-2xl border border-lavender-grey-200 bg-white p-8 shadow-sm">
+      <h1 class="text-2xl font-bold text-lavender-grey-900">Sesión cerrada</h1>
+      <p class="mt-2 text-sm text-lavender-grey-600">Hasta pronto.</p>
+      <a href="{% url 'login' %}" class="mt-6 inline-block rounded-lg bg-light-green-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-light-green-700">
+        Volver a entrar
+      </a>
+    </div>
+  </section>
+{% endblock %}
