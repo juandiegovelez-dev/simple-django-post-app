@@ -32,7 +32,7 @@ class RegisterForm(StyledFormMixin, UserCreationForm):
 class PostForm(StyledFormMixin, forms.ModelForm):
     class Meta:
         model = Post
-        fields = ("title", "body")
+        fields = ("title", "type", "body")
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)

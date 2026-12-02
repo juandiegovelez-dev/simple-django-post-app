@@ -20,6 +20,11 @@
       {{ form.title.errors }}
     </div>
     <div>
+      <label for="{{ form.type.id_for_label }}" class="block text-sm font-medium text-lavender-grey-700">Tipo</label>
+      {{ form.type }}
+      {{ form.type.errors }}
+    </div>
+    <div>
       <label for="{{ form.body.id_for_label }}" class="block text-sm font-medium text-lavender-grey-700">Contenido</label>
       {{ form.body }}
       {{ form.body.errors }}
