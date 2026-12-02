@@ -4,8 +4,17 @@ from django.urls import reverse
 
 
 class Post(models.Model):
+    class Type(models.TextChoices):
+        TECH = "tech", "Tecnología"
+        COOK = "cook", "Cocina"
+        GASTRO = "gastro", "Gastronomía"
+        WELLNESS = "wellness", "Bienestar"
+        SPORTS = "sports", "Deportes"
+        TALK = "talk", "Conversación"
+
     title = models.CharField(max_length=200)
     body = models.TextField()
+    type = models.CharField(max_length=20, choices=Type.choices, default=Type.TECH)
     author = models.ForeignKey(User, on_delete=models.CASCADE, related_name="posts")
     created_at = models.DateTimeField(auto_now_add=True)
 
