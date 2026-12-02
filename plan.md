@@ -28,8 +28,9 @@ Fuera de alcance (a menos que lo pidas): editar/borrar posts, borradores/comenta
 
 ## Fases
 
-1. [ ] **Base + modelo** — app `blog`, modelo `Post`, migraciones, admin registrado. (Postgres ya configurado)
-2. [ ] **Tablón público** — `base.html`, template lista, `post_list` en `/`.3. **Auth** — registro, login, logout: urls, settings `LOGIN_REDIRECT_URL`, templates.
+1. [x] **Base + modelo** — app `blog`, modelo `Post`, migraciones, admin registrado. (Postgres ya configurado)
+2. [ ] **Tablón público** — `base.html`, template lista, `post_list` en `/`.
+3. [ ] **Auth** — registro, login, logout: urls, settings `LOGIN_REDIRECT_URL`, templates.
 4. [ ] **Perfil** — `profile` con lista de posts del usuario (protegido).
 5. [ ] **Nuevo post** — form + vista `post_create` + redirect a perfil.
 6. [ ] **Detalle + Markdown** — `post_detail` renderizando `body` con markdown+bleach.

@@ -1,0 +1,78 @@
+{% load static %}
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{% block title %}TODO Blog{% endblock %}</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <style type="text/tailwindcss">
+      @theme {
+        --color-mint-cream-50: #e8ffe5;
+        --color-mint-cream-100: #d2ffcc;
+        --color-mint-cream-200: #a5ff99;
+        --color-mint-cream-300: #78ff66;
+        --color-mint-cream-400: #4bff33;
+        --color-mint-cream-500: #1eff00;
+        --color-mint-cream-600: #18cc00;
+        --color-mint-cream-700: #129900;
+        --color-mint-cream-800: #0c6600;
+        --color-mint-cream-900: #063300;
+        --color-mint-cream-950: #042400;
+
+        --color-celadon-50: #ebf9f0;
+        --color-celadon-100: #d8f3e0;
+        --color-celadon-200: #b0e8c2;
+        --color-celadon-300: #89dca3;
+        --color-celadon-400: #62d085;
+        --color-celadon-500: #3bc466;
+        --color-celadon-600: #2f9d52;
+        --color-celadon-700: #23763d;
+        --color-celadon-800: #174f29;
+        --color-celadon-900: #0c2714;
+        --color-celadon-950: #081b0e;
+
+        --color-light-green-50: #ecf8ed;
+        --color-light-green-100: #d9f2db;
+        --color-light-green-200: #b3e5b7;
+        --color-light-green-300: #8dd893;
+        --color-light-green-400: #67cb6f;
+        --color-light-green-500: #41be4b;
+        --color-light-green-600: #34983c;
+        --color-light-green-700: #27722d;
+        --color-light-green-800: #1a4c1e;
+        --color-light-green-900: #0d260f;
+        --color-light-green-950: #091b0b;
+
+        --color-muted-teal-50: #f1f5f0;
+        --color-muted-teal-100: #e2ebe0;
+        --color-muted-teal-200: #c6d7c1;
+        --color-muted-teal-300: #a9c3a2;
+        --color-muted-teal-400: #8cae84;
+        --color-muted-teal-500: #6f9a65;
+        --color-muted-teal-600: #597b51;
+        --color-muted-teal-700: #435d3c;
+        --color-muted-teal-800: #2d3e28;
+        --color-muted-teal-900: #161f14;
+        --color-muted-teal-950: #10160e;
+
+        --color-lavender-grey-50: #f0f2f4;
+        --color-lavender-grey-100: #e2e5e9;
+        --color-lavender-grey-200: #c5cbd3;
+        --color-lavender-grey-300: #a8b1bd;
+        --color-lavender-grey-400: #8b97a7;
+        --color-lavender-grey-500: #6e7d91;
+        --color-lavender-grey-600: #586474;
+        --color-lavender-grey-700: #424b57;
+        --color-lavender-grey-800: #2c323a;
+        --color-lavender-grey-900: #16191d;
+        --color-lavender-grey-950: #0f1114;
+      }
+    </style>
+  </head>
+  <body class="bg-mint-cream-50 text-lavender-grey-900 min-h-screen flex flex-col pt-16">
+    {% include "partials/navbar.html" %}
+    <main class="flex-1">{% block content %}{% endblock %}</main>
+    {% include "partials/footer.html" %}
+  </body>
+</html>

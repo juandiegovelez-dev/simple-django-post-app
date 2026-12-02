@@ -1,0 +1,53 @@
+<nav class="bg-white/80 backdrop-blur border-b border-light-green-200 fixed w-full z-20 top-0">
+  <div class="mx-auto max-w-6xl px-4 min-h-16 flex flex-wrap items-center justify-between gap-y-2 py-2">
+    <a href="{% url 'index' %}" class="flex items-center gap-2 font-bold text-xl text-light-green-700">
+      <span class="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-light-green-600 text-white text-xs font-bold">todo</span>
+      Blog
+    </a>
+
+    <button
+      id="navbar-toggle"
+      type="button"
+      class="inline-flex items-center justify-center w-10 h-10 rounded-lg text-lavender-grey-600 hover:bg-light-green-100 hover:text-light-green-700 md:hidden"
+      aria-controls="navbar-menu"
+      aria-expanded="false"
+      aria-label="Abrir menú"
+    >
+      <svg class="w-6 h-6" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+        <path stroke="currentColor" stroke-linecap="round" stroke-width="2" d="M5 7h14M5 12h14M5 17h14" />
+      </svg>
+    </button>
+
+    <div id="navbar-menu" class="hidden w-full basis-full md:block md:basis-auto md:w-auto">
+      <ul class="flex flex-col gap-1 p-4 mt-3 border border-light-green-200 rounded-xl bg-white md:flex-row md:items-center md:gap-3 md:p-0 md:mt-0 md:border-0 md:bg-transparent">
+        <li>
+          <a href="{% url 'index' %}#categorias" class="block py-2 px-3 rounded-lg text-sm font-medium text-lavender-grey-600 hover:bg-light-green-100 hover:text-light-green-700 md:p-2">Categorías</a>
+        </li>
+        <li>
+          <a href="{% url 'index' %}#como-funciona" class="block py-2 px-3 rounded-lg text-sm font-medium text-lavender-grey-600 hover:bg-light-green-100 hover:text-light-green-700 md:p-2">Cómo funciona</a>
+        </li>
+        <li>
+          <a href="#" class="block py-2 px-3 rounded-lg text-sm font-medium text-lavender-grey-600 hover:bg-light-green-100 hover:text-light-green-700 md:p-2">Iniciar sesión</a>
+        </li>
+        <li>
+          <a href="#" class="block py-2 px-3 rounded-lg text-sm font-semibold text-white bg-light-green-600 hover:bg-light-green-700 md:p-2 md:px-4">Registrarse</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<script>
+  document.getElementById("navbar-toggle").addEventListener("click", function () {
+    var menu = document.getElementById("navbar-menu");
+    var open = menu.classList.toggle("hidden");
+    this.setAttribute("aria-expanded", String(!open));
+  });
+  // Cerrar al hacer clic en un enlace (navega a un ancla de la misma página)
+  document.getElementById("navbar-menu").addEventListener("click", function (e) {
+    if (e.target.tagName === "A") {
+      this.classList.add("hidden");
+      document.getElementById("navbar-toggle").setAttribute("aria-expanded", "false");
+    }
+  });
+</script>
