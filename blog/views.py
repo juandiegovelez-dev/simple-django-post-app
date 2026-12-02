@@ -47,6 +47,12 @@ MD_ATTRS = {
 }
 
 
+class PostListView(ListView):
+    model = Post
+    template_name = "post_list.html"
+    context_object_name = "posts"
+
+
 def render_markdown(text):
     html = markdown.markdown(text, extensions=["fenced_code", "tables", "nl2br"])
     return bleach.clean(html, tags=MD_TAGS, attributes=MD_ATTRS)
@@ -94,10 +100,17 @@ def post_create(request):
     return render(request, "post_form.html", {"form": form})
 
 
-class PostListView(ListView):
-    model = Post
-    template_name = "post_list.html"
-    context_object_name = "posts"
+@login_required
+def post_delete(request, pk):
+    post = get_object_or_404(Post, pk=pk)
+
+    if post.author != request.user:
+        return redirect("post_detail", pk=pk)
+    if request.method == "POST":
+        post.delete()
+        return redirect("profile")
+
+    return redirect("post_detail", pk=pk)
 
 
 def post_detail(request, pk):

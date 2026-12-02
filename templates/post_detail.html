@@ -20,6 +20,17 @@
     <h1 class="mt-4 text-3xl font-bold text-lavender-grey-900">{{ post.title }}</h1>
 
     <div class="markdown-body mt-6">{{ body_html|safe }}</div>
+
+    {% if user.is_authenticated and post.author == request.user %}
+    <div class="mt-6 flex items-center gap-4 border-t border-lavender-grey-100 pt-4">
+      <form method="post" action="{% url 'post_delete' post.pk %}" onsubmit="return confirm('¿Estás seguro de que quieres eliminar esta publicación?');">
+        {% csrf_token %}
+        <button type="submit" class="rounded-lg bg-red-600 px-3 py-1.5 text-sm font-semibold text-white hover:bg-red-700">
+          Eliminar publicación
+        </button>
+      </form>
+    </div>
+    {% endif %}
   </article>
 
   <a href="{% url 'post_list' %}" class="mt-6 inline-block text-sm font-semibold text-light-green-700 hover:underline">
