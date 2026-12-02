@@ -11,6 +11,9 @@
           {{ posts|length }} entrada{{ posts|length|pluralize }}
         </p>
       </div>
+      <a href="{% url 'post_create' %}" class="rounded-lg bg-light-green-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-light-green-700">
+        Nuevo post
+      </a>
     </div>
 
     <div class="mt-8">

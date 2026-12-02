@@ -3,7 +3,7 @@ from django.contrib.auth.decorators import login_required
 from django.shortcuts import redirect, render
 from django.views.generic import ListView
 
-from .forms import RegisterForm
+from .forms import PostForm, RegisterForm
 from .models import Post
 
 
@@ -30,6 +30,23 @@ def register(request):
 @login_required
 def profile(request):
     return render(request, "profile.html", {"posts": request.user.posts.all()})
+
+
+@login_required
+def post_create(request):
+    if request.method == "POST":
+        form = PostForm(request.POST)
+
+        if form.is_valid():
+            post = form.save(commit=False)
+            post.author = request.user
+            post.save()
+
+            return redirect("profile")
+    else:
+        form = PostForm()
+
+    return render(request, "post_form.html", {"form": form})
 
 
 class PostListView(ListView):
