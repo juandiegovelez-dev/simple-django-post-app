@@ -23,7 +23,7 @@
             <li class="rounded-xl border border-light-green-200 bg-white p-4 flex flex-wrap items-center justify-between gap-2">
               <div>
                 <span class="font-semibold text-light-green-700">
-                  {{ post.title }}
+                  <a href="{{ post.get_absolute_url }}" class="hover:underline">{{ post.title }}</a>
                 </span>
                 <p class="text-xs text-lavender-grey-600 mt-1">
                   {{ post.get_type_display }} · {{ post.created_at|date:"d/m/Y H:i" }}

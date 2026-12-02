@@ -1,10 +1,55 @@
+import bleach
+import markdown
 from django.contrib.auth import login
 from django.contrib.auth.decorators import login_required
-from django.shortcuts import redirect, render
+from django.shortcuts import get_object_or_404, redirect, render
 from django.views.generic import ListView
 
 from .forms import PostForm, RegisterForm
 from .models import Post
+
+MD_TAGS = [
+    "p",
+    "br",
+    "hr",
+    "strong",
+    "em",
+    "b",
+    "i",
+    "u",
+    "s",
+    "del",
+    "code",
+    "h1",
+    "h2",
+    "h3",
+    "h4",
+    "h5",
+    "h6",
+    "ul",
+    "ol",
+    "li",
+    "blockquote",
+    "pre",
+    "a",
+    "img",
+    "table",
+    "thead",
+    "tbody",
+    "tr",
+    "th",
+    "td",
+]
+MD_ATTRS = {
+    "a": ["href", "title"],
+    "img": ["src", "alt", "title"],
+    "code": ["class"],
+}
+
+
+def render_markdown(text):
+    html = markdown.markdown(text, extensions=["fenced_code", "tables", "nl2br"])
+    return bleach.clean(html, tags=MD_TAGS, attributes=MD_ATTRS)
 
 
 def index(request):
@@ -53,3 +98,12 @@ class PostListView(ListView):
     model = Post
     template_name = "post_list.html"
     context_object_name = "posts"
+
+
+def post_detail(request, pk):
+    post = get_object_or_404(Post, pk=pk)
+    return render(
+        request,
+        "post_detail.html",
+        {"post": post, "body_html": render_markdown(post.body)},
+    )

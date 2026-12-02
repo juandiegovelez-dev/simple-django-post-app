@@ -4,4 +4,5 @@ from . import views
 
 urlpatterns = [
     path("", views.PostListView.as_view(), name="post_list"),
+    path("<int:pk>/", views.post_detail, name="post_detail"),
 ]

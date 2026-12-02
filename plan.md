@@ -29,11 +29,11 @@ Fuera de alcance (a menos que lo pidas): editar/borrar posts, borradores/comenta
 ## Fases
 
 1. [x] **Base + modelo** — app `blog`, modelo `Post`, migraciones, admin registrado. (Postgres ya configurado)
-2. [ ] **Tablón público** — `base.html`, template lista, `post_list` en `/`.
-3. [ ] **Auth** — registro, login, logout: urls, settings `LOGIN_REDIRECT_URL`, templates.
-4. [ ] **Perfil** — `profile` con lista de posts del usuario (protegido).
-5. [ ] **Nuevo post** — form + vista `post_create` + redirect a perfil.
-6. [ ] **Detalle + Markdown** — `post_detail` renderizando `body` con markdown+bleach.
+2. [x] **Tablón público** — `base.html`, template lista, `post_list` en `/`.
+3. [x] **Auth** — registro, login, logout: urls, settings `LOGIN_REDIRECT_URL`, templates.
+4. [x] **Perfil** — `profile` con lista de posts del usuario (protegido).
+5. [x] **Nuevo post** — form + vista `post_create` + redirect a perfil.
+6. [x] **Detalle + Markdown** — `post_detail` renderizando `body` con markdown+bleach.
 7. [ ] **Beanstalk** — settings por env, whitenoise, `.ebextensions`, hooks migrate/collectstatic, README deploy.
 8. [ ] **Tests + lint** — tests mín
 
