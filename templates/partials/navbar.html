@@ -26,12 +26,28 @@
         <li>
           <a href="{% url 'index' %}#como-funciona" class="block py-2 px-3 rounded-lg text-sm font-medium text-lavender-grey-600 hover:bg-light-green-100 hover:text-light-green-700 md:p-2">Cómo funciona</a>
         </li>
-        <li>
-          <a href="{% url 'login' %}" class="block py-2 px-3 rounded-lg text-sm font-medium text-lavender-grey-600 hover:bg-light-green-100 hover:text-light-green-700 md:p-2">Iniciar sesión</a>
-        </li>
-        <li>
-          <a href="{% url 'register' %}" class="block py-2 px-3 rounded-lg text-sm font-semibold text-white bg-light-green-600 hover:bg-light-green-700 md:p-2 md:px-4">Registrarse</a>
-        </li>
+        {% if user.is_authenticated %}
+          <li>
+            <a href="{% url 'profile' %}" class="block py-2 px-3 rounded-lg text-sm font-medium text-lavender-grey-600 hover:bg-light-green-100 hover:text-light-green-700 md:p-2">
+              {{ user.username }}
+            </a>
+          </li>
+          <li>
+            <form method="post" action="{% url 'logout' %}">
+              {% csrf_token %}
+              <button type="submit" class="w-full text-left block py-2 px-3 rounded-lg text-sm font-semibold text-white bg-light-green-600 hover:bg-light-green-700 md:p-2 md:px-4">
+                Cerrar sesión
+              </button>
+            </form>
+          </li>
+        {% else %}
+          <li>
+            <a href="{% url 'login' %}" class="block py-2 px-3 rounded-lg text-sm font-medium text-lavender-grey-600 hover:bg-light-green-100 hover:text-light-green-700 md:p-2">Iniciar sesión</a>
+          </li>
+          <li>
+            <a href="{% url 'register' %}" class="block py-2 px-3 rounded-lg text-sm font-semibold text-white bg-light-green-600 hover:bg-light-green-700 md:p-2 md:px-4">Registrarse</a>
+          </li>
+        {% endif %}
       </ul>
     </div>
   </div>

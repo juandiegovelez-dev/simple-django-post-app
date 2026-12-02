@@ -20,16 +20,20 @@ from django.contrib.auth import views as auth_views
 from django.urls import include, path
 
 from blog.forms import StyledAuthenticationForm
-from blog.views import index, register
+from blog.views import index, profile, register
 
 urlpatterns = [
     path("admin/", admin.site.urls),
     path("", index, name="index"),
     path("posts/", include("blog.urls")),
+    path("profile/", profile, name="profile"),
     path("accounts/register/", register, name="register"),
     path(
         "accounts/login/",
-        auth_views.LoginView.as_view(form_class=StyledAuthenticationForm),
+        auth_views.LoginView.as_view(
+            form_class=StyledAuthenticationForm,
+            redirect_authenticated_user=True,
+        ),
         name="login",
     ),
     path("accounts/", include("django.contrib.auth.urls")),

@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block title %}Mi perfil · TODO Blog{% endblock %}
+
+{% block content %}
+  <section class="mx-auto max-w-6xl px-4 py-10">
+    <div class="flex flex-wrap items-center justify-between gap-4">
+      <div>
+        <h1 class="text-2xl font-bold text-light-green-700">Hola, {{ request.user.username }}</h1>
+        <p class="text-sm text-lavender-grey-600 mt-1">
+          {{ posts|length }} entrada{{ posts|length|pluralize }}
+        </p>
+      </div>
+    </div>
+
+    <div class="mt-8">
+      {% if posts %}
+        <ul class="space-y-3">
+          {% for post in posts %}
+            <li class="rounded-xl border border-light-green-200 bg-white p-4 flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <span class="font-semibold text-light-green-700">
+                  {{ post.title }}
+                </span>
+                <p class="text-xs text-lavender-grey-600 mt-1">
+                  {{ post.get_type_display }} · {{ post.created_at|date:"d/m/Y H:i" }}
+                </p>
+              </div>
+            </li>
+          {% endfor %}
+        </ul>
+      {% else %}
+        <div class="rounded-xl border border-dashed border-light-green-200 bg-mint-cream p-10 text-center">
+          <p class="text-lavender-grey-600">Aún no has publicado nada.</p>
+        </div>
+      {% endif %}
+    </div>
+  </section>
+{% endblock %}
