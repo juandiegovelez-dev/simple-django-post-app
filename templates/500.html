@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block title %}Error del servidor — TODO Blog{% endblock %}
+
+{% block content %}
+<section class="mx-auto max-w-xl px-4 py-24 text-center">
+  <p class="text-7xl font-bold text-light-green-600">500</p>
+  <h1 class="mt-4 text-2xl font-bold text-lavender-grey-900">Error del servidor</h1>
+  <p class="mt-2 text-lavender-grey-600">
+    Algo salió mal de nuestro lado. Inténtalo de nuevo en unos minutos.
+  </p>
+  <div class="mt-8 flex flex-wrap justify-center gap-3">
+    <a href="{% url 'post_list' %}" class="rounded-lg bg-light-green-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-light-green-700">
+      Ver el tablón
+    </a>
+    <a href="{% url 'index' %}" class="rounded-lg border border-lavender-grey-300 px-4 py-2.5 text-sm font-medium text-lavender-grey-700 hover:bg-lavender-grey-50">
+      Ir al inicio
+    </a>
+  </div>
+</section>
+{% endblock %}
