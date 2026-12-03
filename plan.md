@@ -35,7 +35,7 @@ Fuera de alcance (a menos que lo pidas): editar/borrar posts, borradores/comenta
 5. [x] **Nuevo post** — form + vista `post_create` + redirect a perfil.
 6. [x] **Detalle + Markdown** — `post_detail` renderizando `body` con markdown+bleach.
 7. [ ] **Beanstalk** — settings por env, whitenoise, `.ebextensions`, hooks migrate/collectstatic, README deploy.
-8. [ ] **Tests + lint** — tests mín
+8. [x] **Tests + lint** — tests mín
 
 ## tech
 - Tailwind CDN
