@@ -2,6 +2,7 @@ import bleach
 import markdown
 from django.contrib.auth import login
 from django.contrib.auth.decorators import login_required
+from django.http import JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.views.generic import ListView
 
@@ -76,6 +77,10 @@ def render_markdown(text):
 
 def index(request):
     return render(request, "index.html")
+
+
+def health(request):
+    return JsonResponse({"status": "ok"})
 
 
 def register(request):
