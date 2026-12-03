@@ -14,6 +14,11 @@ uv run django-admin startproject myproject .
 uv run python manage.py runserver
 ```
 
+# Pruebas
+```bash
+uv run python manage.py test blog --keepdb
+```
+
 # Config
 
 ```bash
