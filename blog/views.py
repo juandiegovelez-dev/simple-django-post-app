@@ -52,6 +52,22 @@ class PostListView(ListView):
     template_name = "post_list.html"
     context_object_name = "posts"
 
+    def get_queryset(self):
+        qs = super().get_queryset()
+        post_type = self.request.GET.get("type")
+
+        if post_type in Post.Type.values:
+            qs = qs.filter(type=post_type)
+
+        return qs
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context["types"] = Post.Type.choices
+        context["current_type"] = self.request.GET.get("type", "")
+
+        return context
+
 
 def render_markdown(text):
     html = markdown.markdown(text, extensions=["fenced_code", "tables", "nl2br"])

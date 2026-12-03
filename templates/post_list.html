@@ -7,6 +7,13 @@
     <h1 class="text-3xl font-bold text-lavender-grey-900">Tablón público</h1>
     <p class="mt-2 text-lavender-grey-600">Las últimas entradas de la comunidad. Sin cuenta, sin ruido.</p>
 
+    <div class="mt-6 flex flex-wrap gap-2">
+      <a href="{% url 'post_list' %}" class="rounded-full border px-3 py-1 text-sm font-medium {% if not current_type %}border-light-green-600 bg-light-green-600 text-white{% else %}border-light-green-200 text-lavender-grey-600 hover:bg-light-green-100{% endif %}">Todas</a>
+      {% for value, label in types %}
+        <a href="{% url 'post_list' %}?type={{ value }}" class="rounded-full border px-3 py-1 text-sm font-medium {% if current_type == value %}border-light-green-600 bg-light-green-600 text-white{% else %}border-light-green-200 text-lavender-grey-600 hover:bg-light-green-100{% endif %}">{{ label }}</a>
+      {% endfor %}
+    </div>
+
     {% if posts %}
       <ul class="mt-8 space-y-4">
         {% for post in posts %}
@@ -27,8 +34,8 @@
       </ul>
     {% else %}
       <div class="mt-8 rounded-2xl border border-dashed border-lavender-grey-300 bg-lavender-grey-50 p-10 text-center">
-        <p class="font-semibold text-lavender-grey-700">Aún no hay entradas</p>
-        <p class="mt-1 text-sm text-lavender-grey-500">Sé el primero en publicar.</p>
+        <p class="font-semibold text-lavender-grey-700">{% if current_type %}No hay entradas en esta categoría{% else %}Aún no hay entradas{% endif %}</p>
+        <p class="mt-1 text-sm text-lavender-grey-500">{% if current_type %}Prueba con otra categoría o mira todas las entradas.{% else %}Sé el primero en publicar.{% endif %}</p>
       </div>
     {% endif %}
   </section>

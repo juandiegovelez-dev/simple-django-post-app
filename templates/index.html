@@ -13,48 +13,48 @@
       Cada persona tiene algo que contar. Elige tu terreno y publica tu primer post hoy.
     </p>
     <div class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-      <article class="group overflow-hidden rounded-2xl border border-light-green-200 bg-white shadow-sm hover:shadow-md transition">
+      <a href="{% url 'post_list' %}?type=tech" class="group block overflow-hidden rounded-2xl border border-light-green-200 bg-white shadow-sm hover:shadow-md transition">
         <img src="{% static 'img/pexels-computer.jpg' %}" alt="Escritorio con computadora" class="h-44 w-full object-cover group-hover:scale-105 transition" />
         <div class="p-5">
           <h3 class="font-bold text-lavender-grey-900">Tecnología</h3>
           <p class="mt-1 text-sm text-lavender-grey-600">Tutoriales, novedades de AWS, código y arquitectura de software.</p>
         </div>
-      </article>
-      <article class="group overflow-hidden rounded-2xl border border-light-green-200 bg-white shadow-sm hover:shadow-md transition">
+      </a>
+      <a href="{% url 'post_list' %}?type=cook" class="group block overflow-hidden rounded-2xl border border-light-green-200 bg-white shadow-sm hover:shadow-md transition">
         <img src="{% static 'img/pexels-cook.jpg' %}" alt="Persona cocinando" class="h-44 w-full object-cover group-hover:scale-105 transition" />
         <div class="p-5">
           <h3 class="font-bold text-lavender-grey-900">Cocina</h3>
           <p class="mt-1 text-sm text-lavender-grey-600">Recetas, técnicas y la historia detrás de cada plato.</p>
         </div>
-      </article>
-      <article class="group overflow-hidden rounded-2xl border border-light-green-200 bg-white shadow-sm hover:shadow-md transition">
+      </a>
+      <a href="{% url 'post_list' %}?type=gastro" class="group block overflow-hidden rounded-2xl border border-light-green-200 bg-white shadow-sm hover:shadow-md transition">
         <img src="{% static 'img/pexels-cook2.jpg' %}" alt="Ingredientes frescos" class="h-44 w-full object-cover group-hover:scale-105 transition" />
         <div class="p-5">
           <h3 class="font-bold text-lavender-grey-900">Gastronomía</h3>
           <p class="mt-1 text-sm text-lavender-grey-600">Restaurantes, cultura foodie y descubrimientos del día a día.</p>
         </div>
-      </article>
-      <article class="group overflow-hidden rounded-2xl border border-light-green-200 bg-white shadow-sm hover:shadow-md transition">
+      </a>
+      <a href="{% url 'post_list' %}?type=wellness" class="group block overflow-hidden rounded-2xl border border-light-green-200 bg-white shadow-sm hover:shadow-md transition">
         <img src="{% static 'img/pexels-murod-yoga.jpg' %}" alt="Práctica de yoga" class="h-44 w-full object-cover group-hover:scale-105 transition" />
         <div class="p-5">
           <h3 class="font-bold text-lavender-grey-900">Bienestar</h3>
           <p class="mt-1 text-sm text-lavender-grey-600">Yoga, hábitos saludables y mente en calma para el día a día.</p>
         </div>
-      </article>
-      <article class="group overflow-hidden rounded-2xl border border-light-green-200 bg-white shadow-sm hover:shadow-md transition">
+      </a>
+      <a href="{% url 'post_list' %}?type=sports" class="group block overflow-hidden rounded-2xl border border-light-green-200 bg-white shadow-sm hover:shadow-md transition">
         <img src="{% static 'img/pexels-soccer.jpg' %}" alt="Partido de fútbol" class="h-44 w-full object-cover group-hover:scale-105 transition" />
         <div class="p-5">
           <h3 class="font-bold text-lavender-grey-900">Deportes</h3>
           <p class="mt-1 text-sm text-lavender-grey-600">Análisis, ligas, entrenamiento y pasión por el juego.</p>
         </div>
-      </article>
-      <article class="group overflow-hidden rounded-2xl border border-light-green-200 bg-white shadow-sm hover:shadow-md transition">
+      </a>
+      <a href="{% url 'post_list' %}?type=talk" class="group block overflow-hidden rounded-2xl border border-light-green-200 bg-white shadow-sm hover:shadow-md transition">
         <img src="{% static 'img/pexels-talk.jpg' %}" alt="Conversación entre personas" class="h-44 w-full object-cover group-hover:scale-105 transition" />
         <div class="p-5">
           <h3 class="font-bold text-lavender-grey-900">Conversación</h3>
           <p class="mt-1 text-sm text-lavender-grey-600">Opinión, entrevistas y charlas abiertas con la comunidad.</p>
         </div>
-      </article>
+      </a>
     </div>
   </section>
 
