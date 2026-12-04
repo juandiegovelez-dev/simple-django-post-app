@@ -72,3 +72,8 @@ if not DEBUG:
 ```
 
 No activar antes del certificado: el dominio por defecto de Beanstalk es HTTP y rompería login.
+
+## Django Key
+```bash
+python -c "from django.core.management.utils import get_random_secret_key; print(get_random_secret_key())"
+```
