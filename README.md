@@ -1,33 +1,54 @@
-# Inicializar proyecto y añadir Django
-```bash
-uv init
-uv add django
-```
+# TODO Blog
 
-# Crear el proyecto Django
-```bash
-uv run django-admin startproject myproject .
-```
+Blog minimalista en Django + PostgreSQL, desplegable en AWS Elastic Beanstalk.
 
-# Ejecutar el servidor de desarrollo
+- **Público:** landing, tablón de entradas con filtro por categoría y detalle con Markdown renderizado y saneado (bleach).
+- **Cuenta:** registro, login/logout con auth de Django.
+- **Perfil:** lista de tus entradas, crear entrada con editor Markdown (EasyMDE) y borrar solo las propias.
+- **Ops:** endpoint `/health/`, whitenoise para estáticos, migraciones automáticas en deploy.
+
+## Arquitectura
+
+![Arquitectura](docs/arq.jpg)
+
+Stack: Django 6 · PostgreSQL (Neon) · Tailwind CDN · EasyMDE · whitenoise · AWS Elastic Beanstalk.
+
+## Setup
+
 ```bash
+uv sync
+uv run python manage.py migrate
 uv run python manage.py runserver
 ```
 
-# Pruebas
+Crear `.env` con:
+
+```
+SECRET_KEY=<clave>
+DEBUG=True
+ALLOWED_HOSTS=localhost,127.0.0.1
+DATABASE_URL=postgresql://usuario:password@host:5432/dbname
+```
+
+Opcional en producción: `CSRF_TRUSTED_ORIGINS=https://tu-dominio`.
+
+## Pruebas
+
 ```bash
 uv run python manage.py test blog --keepdb
 ```
 
-# Config
+`--keepdb` evita el teardown que falla con el pooler de Neon.
+
+## Lint
 
 ```bash
-# 1. Instalar pre-commit como dev dep
+uv run ruff check blog config
+uv run ruff format --check blog config
 uv add --dev pre-commit
-
-# 2. Instalar hooks
 uv run pre-commit install
-
-# 3. (Opcional) instalar hooks de pre-push también
-uv run pre-commit install --hook-type pre-push   
 ```
+
+## Deploy
+
+Instrucciones completas en [docs/deploy.md](docs/deploy.md).
